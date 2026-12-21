@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jonathan-davinci-mcp"
+version = "1.0.0"
+description = "Jonathan Montoya's MCP server for controlling DaVinci Resolve from an AI assistant."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Jonathan Montoya" }]
+requires-python = ">=3.11"
+dependencies = [
+  "mcp>=2.4,<3",
+]
+
+[project.optional-dependencies]
+ai = [
+  "faster-whisper>=1.0",
+  "demucs>=4.0",
+  "rembg>=2.0",
+  "pillow>=10.0",
+  "soundfile>=0.12",
+]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+jonathan-davinci-mcp = "jonathan_davinci_mcp.__main__:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+jonathan_davinci_mcp = ["bridges/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
