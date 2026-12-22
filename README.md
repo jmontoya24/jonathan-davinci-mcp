@@ -1,10 +1,51 @@
 # Jonathan DaVinci MCP
 
-A free MCP server from Jonathan Montoya, Passive Income Lifestyles LLC.
+Everything from my video on editing inside DaVinci Resolve with Claude: the setup, the prompts, my rules, and a free MCP server for people who cannot use Resolve's built-in one.
 
-It lets an AI assistant such as Claude Desktop, Claude Code, or Cursor control DaVinci Resolve by ordinary requests: create a timeline, drop in clips, set opacity, add a marker, queue a render, and similar edit tasks.
+From Jonathan Montoya, Passive Income Lifestyles LLC.
 
-The server talks to Resolve through Blackmagic's public scripting API. Nothing here is a cloud service. Resolve has to be open on the same computer.
+## Which setup is yours
+
+| You have | Use | Status |
+| --- | --- | --- |
+| DaVinci Resolve **Studio 21.1 or newer** and Claude Desktop | Resolve's own built-in MCP server. Nothing to install from this repo. | Tested on Studio 21.2.2, macOS, December 22, 2026. This is what the video uses. |
+| Resolve **Free**, or Studio older than 21.1 | The MCP server in this repo | Its unit tests pass. The Free 21.1+ link has not been tested on a live Free install. Treat it as an experiment. |
+
+## Start here: the built-in setup (about 2 minutes)
+
+1. Open DaVinci Resolve Studio. Choose **File > Setup AI Assistants...**. Resolve connects every AI assistant it finds on your computer. On my Mac it found Claude Desktop, Claude Code, and Codex.
+2. Claude Desktop opens and asks to install the **DaVinci Resolve Studio** extension. Click Install.
+3. Quit Claude Desktop completely and open it again.
+4. Send the test prompt:
+
+   ```
+   What project and timelines are open in DaVinci Resolve right now? Don't change anything.
+   ```
+
+   The first time, Claude asks for permission to use the extension. Say yes.
+5. To check it later, open Claude Desktop **Settings > Plugins** and look for DaVinci Resolve Studio under Desktop extensions. Older versions of Claude Desktop call this page **Settings > Extensions**. It should say Installed and Enabled.
+
+If the answer names your real project, you are connected. If it is vague, three things fix almost every problem: Resolve is open, it is the Studio edition, and Claude was fully restarted after the install.
+
+Resolve has to be open on the same computer as Claude. Nothing here is a cloud service.
+
+## The workflow from the video
+
+| File | What it is |
+| --- | --- |
+| [workflow/PROMPTS.md](workflow/PROMPTS.md) | The five prompts, the search prompt, three more to try, and how to prompt |
+| [workflow/RULES.md](workflow/RULES.md) | The five rules I give Claude before every edit |
+| [workflow/build_cut.py](workflow/build_cut.py) | The script Claude wrote to cut my 6:16 recording down to a 1:25 intro and a 0:50 outro |
+
+Start with one messy talking-head clip, 60 to 90 seconds, where you stopped and restarted a sentence. Run prompt 2. Compare the length before and after.
+
+---
+
+# The MCP server in this repo (Resolve Free, or Studio older than 21.1)
+
+If the built-in setup above works for you, you can stop reading here.
+
+This server lets an AI assistant such as Claude Desktop, Claude Code, or Cursor control DaVinci Resolve by ordinary requests: create a timeline, drop in clips, set opacity, add a marker, queue a render, and similar edit tasks. It talks to Resolve through Blackmagic's public scripting API.
 
 ## What you need
 
