@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from functools import wraps
 from typing import Any
 
 from jonathan_davinci_mcp.errors import ResolveError
@@ -20,6 +21,7 @@ def fail(message: str, **payload: Any) -> dict[str, Any]:
 
 
 def guard(fn):
+    @wraps(fn)
     def wrapped(*args, **kwargs):
         try:
             return fn(*args, **kwargs)
@@ -28,7 +30,4 @@ def guard(fn):
         except Exception as exc:  # noqa: BLE001 - tool errors must come back as text
             return fail(f"{type(exc).__name__}: {exc}")
 
-    wrapped.__name__ = fn.__name__
-    wrapped.__doc__ = fn.__doc__
-    wrapped.__annotations__ = getattr(fn, "__annotations__", {})
     return wrapped

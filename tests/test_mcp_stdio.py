@@ -19,7 +19,7 @@ def test_mcp_server_lists_tools_over_stdio():
         [sys.executable, "-m", "jonathan_davinci_mcp"],
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
+        stderr=None,
         text=True,
     )
     try:
@@ -52,6 +52,12 @@ def test_mcp_server_lists_tools_over_stdio():
         assert "render_start" in names
         assert "ai_transcribe" in names
         assert "media_import" in names
+        schemas = {t["name"]:t["inputSchema"] for t in tools}
+        for name, schema in schemas.items():
+            assert not {"args", "kwargs"}.intersection(schema.get("properties", {})), name
+        assert "name" in schemas["timeline_create"]["required"]
+        assert "paths" in schemas["media_import"]["properties"]
+        assert not schemas["resolve_status"].get("required")
         assert len(tools) >= 120
         for tool in tools:
             assert tool["inputSchema"]["type"] == "object"
