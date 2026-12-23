@@ -19,7 +19,12 @@ Two things worth copying
   - A ('time', start, end) part. One retake was missing from the transcript, so that span was picked
     from the audio itself. That is how the "12 hours" line stayed in the cut.
 
-Result on my 6:16 recording: intro 1:25 (13 cuts), outro 0:50 (5 cuts).
+Result on my 6:16 recording in that first run: intro 1:25 (13 cuts), outro 0:50 (5 cuts).
+
+Note. This file is from my first run. In that run the audio level behind the 'start' overrides was measured
+with a separate audio tool, outside Resolve. The numbers in the video come from a second run, where a new
+Claude chat with only Resolve's built-in tools wrote its own script from the prompts in PROMPTS.md:
+intro 1:29 (14 pieces), outro 0:50 (5 pieces plus a cover shot).
 """
 # Parameters
 CLIP_NAME = 'Intro outro Low ticket Funnel Video.mp4'

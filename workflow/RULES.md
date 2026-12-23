@@ -3,7 +3,7 @@
 Paste these at the start of a chat, or save them in a Claude project so every edit starts with them.
 
 ```
-Rules for every edit:
+Rules for every edit in this chat:
 1. Never touch the original. Every version is a new timeline. Never delete or overwrite a clip or a timeline I made.
 2. Show me the cut list before you build. Tell me what is going and why.
 3. Keep every number I say: prices, dates, results. If a retake drops one, tell me.

@@ -8,7 +8,7 @@ From Jonathan Montoya, Passive Income Lifestyles LLC.
 
 | You have | Use | Status |
 | --- | --- | --- |
-| DaVinci Resolve **Studio 21.1 or newer** and Claude Desktop | Resolve's own built-in MCP server. Nothing to install from this repo. | Tested on Studio 21.2.2, macOS, December 22, 2026. This is what the video uses. |
+| DaVinci Resolve **Studio 21.1 or newer** and Claude Desktop | Resolve's own built-in MCP server. Nothing to install from this repo. | Tested on Studio 21.2.2, macOS, December 22 and 23, 2026. This is what the video uses. A new chat with only Resolve's tools ran all nine messages in [workflow/PROMPTS.md](workflow/PROMPTS.md) start to finish. |
 | Resolve **Free**, or Studio older than 21.1 | The MCP server in this repo | Its unit tests pass. The Free 21.1+ link has not been tested on a live Free install. Treat it as an experiment. |
 
 ## Start here: the built-in setup (about 2 minutes)
@@ -33,9 +33,9 @@ Resolve has to be open on the same computer as Claude. Nothing here is a cloud s
 
 | File | What it is |
 | --- | --- |
-| [workflow/PROMPTS.md](workflow/PROMPTS.md) | The five prompts, the search prompt, three more to try, and how to prompt |
+| [workflow/PROMPTS.md](workflow/PROMPTS.md) | The nine messages from the video (the test, the rules, five prompts, build and search), my real results and timings, three more to try, and how to prompt |
 | [workflow/RULES.md](workflow/RULES.md) | The five rules I give Claude before every edit |
-| [workflow/build_cut.py](workflow/build_cut.py) | The script Claude wrote to cut my 6:16 recording down to a 1:25 intro and a 0:50 outro |
+| [workflow/build_cut.py](workflow/build_cut.py) | An example of the script Claude writes for a cut. This one is from my first run (1:25 intro, 0:50 outro). The cut in the video came from a second run (1:29 intro) |
 
 Start with one messy talking-head clip, 60 to 90 seconds, where you stopped and restarted a sentence. Run prompt 2. Compare the length before and after.
 
